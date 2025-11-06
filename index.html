@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container" id="app-container">
+        <div class="loader" id="loader"></div>
+        
+        <header class="search-header">
+            <form id="search-form" class="search-form">
+                <i class="fas fa-search"></i>
+                <input type="text" id="city-input" placeholder="Search for a city...">
+            </form>
+            <button id="dark-mode-toggle" aria-label="Toggle Dark Mode">
+                <i class="fas fa-moon"></i> </button>
+        </header>
+
+        <main class="weather-dashboard" id="weather-dashboard">
+            </main>
+        
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

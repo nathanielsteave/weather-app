@@ -1,0 +1,259 @@
+/* 1. Variabel CSS */
+:root {
+    /* Light Mode */
+    --bg-color: #f0f2f5;
+    --bg-gradient: radial-gradient(at 0% 0%, #dbe8ff 0px, transparent 50%),
+                   radial-gradient(at 95% 10% , #d8fff3 0px, transparent 50%);
+    --card-bg: rgba(255, 255, 255, 0.7);
+    --border-color: rgba(222, 226, 230, 0.7);
+    --text-color: #2c3e50;
+    --text-light: #555;
+    --shadow-base: 0 8px 32px rgba(0, 0, 0, 0.08);
+    --blur-strength: 15px;
+    --input-bg: rgba(255, 255, 255, 0.9);
+    --primary-color: #007aff;
+}
+body.dark-mode {
+    /* Dark Mode */
+    --bg-color: #1c1c1e;
+    --bg-gradient: radial-gradient(at 0% 0%, #3a3a5e 0px, transparent 50%),
+                   radial-gradient(at 95% 15% , #30544a 0px, transparent 50%);
+    --card-bg: rgba(28, 28, 30, 0.7);
+    --border-color: rgba(60, 60, 67, 0.7);
+    --text-color: #f2f2f7;
+    --text-light: #9e9e9e;
+    --shadow-base: 0 8px 32px rgba(0, 0, 0, 0.3);
+    --input-bg: rgba(60, 60, 67, 0.8);
+    --primary-color: #0a84ff;
+}
+
+/* 2. Reset dasar dan gaya body */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    background-image: var(--bg-gradient);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    padding: 20px;
+}
+.app-container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* 3. Header Pencarian & Dark Mode */
+.search-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+.search-form {
+    flex: 1;
+    position: relative;
+    background: var(--input-bg);
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+.search-form i {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    color: var(--text-light);
+}
+#city-input {
+    width: 100%;
+    padding: 14px 18px 14px 45px; /* Ruang untuk ikon */
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font-size: 16px;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-color);
+    background-color: transparent;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+#city-input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.2);
+}
+#dark-mode-toggle {
+    width: 45px; height: 45px;
+    padding: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px; color: var(--text-color);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+#dark-mode-toggle:hover { background-color: var(--border-color); }
+
+/* 4. Kontainer Weather (Loading) */
+.weather-dashboard {
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+.loader {
+    width: 40px; height: 40px;
+    border: 5px solid var(--border-color);
+    border-top-color: var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 100px auto;
+    display: none;
+}
+.app-container.loading .loader { display: block; }
+.app-container.loading .weather-dashboard {
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+/* Modul (Kartu Kaca) */
+.weather-module {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    backdrop-filter: blur(var(--blur-strength));
+    -webkit-backdrop-filter: blur(var(--blur-strength));
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+    animation: fadeIn 0.5s ease;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 5. Modul Cuaca Saat Ini */
+.current-weather {
+    text-align: center;
+}
+.current-weather h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+}
+.current-weather .temp {
+    font-size: 5rem;
+    font-weight: 700;
+    line-height: 1;
+    margin: 5px 0;
+}
+.current-weather .description {
+    font-size: 1.25rem;
+    color: var(--text-light);
+    font-weight: 500;
+    text-transform: capitalize;
+    margin-bottom: 5px;
+}
+.current-weather .hi-low {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+/* 6. Modul Prakiraan Per Jam */
+.hourly-forecast h3, .daily-forecast h3, .details-grid h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-light);
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+}
+.hourly-scroll {
+    display: flex;
+    overflow-x: auto;
+    gap: 15px;
+    padding-bottom: 15px; /* Ruang untuk scrollbar */
+    scrollbar-width: none; /* Firefox */
+}
+.hourly-scroll::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+}
+.hour-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 65px;
+}
+.hour-card .time {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+.hour-card .icon {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+}
+.hour-card .temp {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* 7. Modul Prakiraan Harian */
+.daily-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.day-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    padding: 10px 0;
+}
+.day-card .day-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-align: left;
+}
+.day-card .icon-daily {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    text-align: center;
+}
+.day-card .temp-daily {
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-align: right;
+}
+.day-card .temp-daily span {
+    color: var(--text-light);
+}
+
+/* 8. Modul Detail (Grid 2x2) */
+.details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+.detail-card {
+    background: var(--input-bg);
+    border-radius: 15px;
+    padding: 15px;
+}
+.detail-card .label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-light);
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+.detail-card .value {
+    font-size: 1.75rem;
+    font-weight: 600;
+}
+.detail-card .value-small {
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
